@@ -4,9 +4,7 @@ export type BlogPost = CollectionEntry<'blog'>
 
 export async function getSortedPosts(): Promise<BlogPost[]> {
   const posts = await getCollection('blog', ({ data }) => !data.hidden)
-  return posts.sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime()
-  )
+  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
 }
 
 export function getPostUrl(post: BlogPost): string {

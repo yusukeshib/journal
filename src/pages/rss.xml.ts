@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss'
 import type { APIContext } from 'astro'
-import { getSortedPosts, getPostUrl } from '../lib/posts'
+import { getSortedPosts, getPostUrl, plainText } from '../lib/posts'
 
 export async function GET(context: APIContext) {
   const posts = await getSortedPosts()
@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
       title: post.data.title || post.data.date.toISOString().slice(0, 10),
       pubDate: post.data.date,
       link: getPostUrl(post),
-      description: post.body?.slice(0, 160) || '',
+      description: plainText(post.body || '', 160),
     })),
   })
 }

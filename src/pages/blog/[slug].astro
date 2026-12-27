@@ -2,7 +2,12 @@
 import Layout from '../../layouts/Layout.astro'
 import Article from '../../components/Article.astro'
 import { render } from 'astro:content'
-import { getSortedPosts, getPostUrl, getPostNavigation, plainText } from '../../lib/posts'
+import {
+  getSortedPosts,
+  getPostUrl,
+  getPostNavigation,
+  plainText,
+} from '../../lib/posts'
 
 export async function getStaticPaths() {
   const posts = await getSortedPosts()
@@ -28,10 +33,20 @@ const { Content } = await render(post)
   </Article>
   <p>
     {previous && (
-      <><a href={getPostUrl(previous)} rel="prev">Previous</a>{' / '}</>
+      <>
+        <a href={getPostUrl(previous)} rel="prev">
+          Previous
+        </a>
+        {' / '}
+      </>
     )}
     {next && (
-      <><a href={getPostUrl(next)} rel="next">Next</a>{' / '}</>
+      <>
+        <a href={getPostUrl(next)} rel="next">
+          Next
+        </a>
+        {' / '}
+      </>
     )}
     <a href="/blog/">All entries</a>
   </p>
