@@ -1,21 +1,22 @@
-import { defineConfig } from 'astro/config'
+import { satteri } from '@astrojs/markdown-satteri'
 import tailwindcss from '@tailwindcss/vite'
-import { visit } from 'unist-util-visit'
+import { defineConfig } from 'astro/config'
+import { defineHastPlugin } from 'satteri'
 
 // Wrap images that have alt text in a <figure> and render the alt text as a
 // <figcaption> below the image.
-function rehypeImageCaptions() {
-  return (tree: any) => {
-    visit(tree, 'element', (node: any, index: number | undefined, parent: any) => {
-      if (node.tagName !== 'img' || index === undefined || !parent) return
-      const alt = node.properties?.alt
+const imageCaptions = defineHastPlugin({
+  name: 'image-captions',
+  element: {
+    filter: ['img'],
+    visit(node, ctx) {
+      const { alt } = node.properties
       if (typeof alt !== 'string' || alt.trim() === '') return
-      parent.children[index] = {
+      ctx.wrapNode(node, {
         type: 'element',
         tagName: 'figure',
         properties: {},
         children: [
-          node,
           {
             type: 'element',
             tagName: 'figcaption',
@@ -23,18 +24,15 @@ function rehypeImageCaptions() {
             children: [{ type: 'text', value: alt }],
           },
         ],
-      }
-    })
-  }
-}
+      })
+    },
+  },
+})
 
 export default defineConfig({
   site: 'https://yusukeshib.dev',
-  build: {
-    format: 'directory',
-  },
   markdown: {
-    rehypePlugins: [rehypeImageCaptions],
+    processor: satteri({ hastPlugins: [imageCaptions] }),
   },
   vite: {
     plugins: [tailwindcss()],
